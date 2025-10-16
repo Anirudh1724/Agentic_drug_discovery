@@ -1,0 +1,15 @@
+# Disease-Specific Data Sources
+# This file maps diseases to their corresponding multi-omics datasets.
+
+diseases:
+  - name: "Breast Cancer"
+    tcga_id: "BRCA"
+    gwas_url: "https://www.ebi.ac.uk/gwas/summary-statistics/studies/GCST004988"
+    string_network_url: "https://string-db.org/api/tsv/network?species=9606&identifiers=BRCA1,BRCA2,TP53,ERBB2"
+    description: "Breast Cancer datasets including TCGA expression, GWAS summary statistics, and protein-protein interaction networks."
+
+  - name: "Lung Cancer"
+    tcga_id: "LUAD"
+    gwas_url: "https://www.ebi.ac.uk/gwas/summary-statistics/studies/GCST005537"
+    string_network_url: "https://string-db.org/api/tsv/network?species=9606&identifiers=EGFR,KRAS,ALK,TP53"
+    description: "Lung Adenocarcinoma datasets."

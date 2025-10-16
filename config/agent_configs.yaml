@@ -1,0 +1,42 @@
+# Agent Configurations for Multi-Agent Drug Discovery Pipeline
+# This file defines the parameters for each AI agent participating in the analysis.
+
+agents:
+  - name: "TargetHunterAgent"
+    type: "TargetHunter"
+    description: "Identifies and ranks potential drug targets from multi-omics data."
+    model_type: "gpt-4o-mini"
+    goals:
+      - "Identify genes with significant differential expression."
+      - "Correlate gene expression with GWAS significance."
+      - "Prioritize targets based on network centrality."
+    trust_threshold: 0.85
+    collaboration_weights:
+      ValidatorAgent: 0.6
+      ExplainerAgent: 0.4
+
+  - name: "ValidatorAgent"
+    type: "Validator"
+    description: "Validates the findings of the TargetHunterAgent using orthogonal datasets and literature."
+    model_type: "gpt-4o-mini"
+    goals:
+      - "Cross-reference identified targets with known disease pathways."
+      - "Check for supporting evidence in scientific literature (e.g., PubMed)."
+      - "Assess the 'tractability' of potential targets."
+    trust_threshold: 0.90
+    collaboration_weights:
+      TargetHunterAgent: 0.7
+      ExplainerAgent: 0.3
+
+  - name: "ExplainerAgent"
+    type: "Explainer"
+    description: "Provides explanations for why a target was prioritized."
+    model_type: "gpt-4o-mini"
+    goals:
+      - "Generate feature importance scores for top targets using SHAP/LIME."
+      - "Create natural language summaries of the evidence for a target."
+      - "Visualize the local network neighborhood of a prioritized target."
+    trust_threshold: 0.80
+    collaboration_weights:
+      TargetHunterAgent: 0.5
+      ValidatorAgent: 0.5

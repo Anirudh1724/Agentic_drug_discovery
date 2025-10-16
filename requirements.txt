@@ -1,0 +1,15 @@
+crewai
+openai
+pandas
+numpy
+scikit-learn
+networkx
+biopython
+rdkit
+plotly
+dash
+requests
+python-dotenv
+pyyaml
+pytest
+Flask
